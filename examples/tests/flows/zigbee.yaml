@@ -1,0 +1,374 @@
+id: zigbee
+label: Zigbee
+nodes:
+- id: zigbee-report
+  type: link-out
+  x: 1380
+  y: -90
+  config:
+    name: to the summary
+    channel: zigbee2mqtt-tests-results
+  wires: []
+- config:
+    name: send
+    once: true
+    payload: '"on"'
+  id: zigbee-lamp-in
+  type: inject
+  wires:
+  - - zigbee-lamp-start
+  x: 0
+  y: 0
+- config:
+    code:
+      $file: zigbee/fake-z2m.py
+    name: fake Zigbee2MQTT
+  id: zigbee-lamp-start
+  type: function
+  wires:
+  - - zigbee-lamp-node
+  x: 150
+  y: 0
+- config:
+    address: 127.0.0.1:39261
+    name: fake broker
+  id: zigbee-lamp-broker
+  type: mqtt-broker
+  wires: []
+  x: 380
+  y: -80
+- config:
+    device: lamp
+  id: zigbee-lamp-node
+  type: z2m-device
+  uses:
+    broker: zigbee-lamp-broker
+  wires:
+  - - zigbee-lamp-check
+  x: 380
+  y: 0
+- id: zigbee-lamp-check
+  type: function
+  x: 920
+  y: 0
+  config:
+    name: 'check: A lamp turned on says it is on'
+    code:
+      $file: zigbee/zigbee-lamp-check.py
+  wires:
+  - - zigbee-lamp-light
+    - zigbee-report
+- id: zigbee-lamp-light
+  type: ui-light
+  x: 1150
+  y: 0
+  config:
+    name: A lamp turned on says it is on
+    group: Tests
+    label: Zigbee · A lamp turned on says it is on
+    property: ok
+  wires: []
+- config:
+    name: send
+    once: true
+    payload: 'null'
+  id: zigbee-sensor-in
+  type: inject
+  wires:
+  - - zigbee-sensor-start
+  x: 0
+  y: 160
+- config:
+    code:
+      $file: zigbee/fake-z2m.py
+    name: fake Zigbee2MQTT
+  id: zigbee-sensor-start
+  type: function
+  wires:
+  - []
+  x: 150
+  y: 160
+- config:
+    address: 127.0.0.1:39261
+    name: fake broker
+  id: zigbee-sensor-broker
+  type: mqtt-broker
+  wires: []
+  x: 380
+  y: 80
+- config:
+    device: sensor
+    prop: temperature
+  id: zigbee-sensor-node
+  type: z2m-device
+  uses:
+    broker: zigbee-sensor-broker
+  wires:
+  - - zigbee-sensor-check
+  x: 380
+  y: 160
+- id: zigbee-sensor-check
+  type: function
+  x: 920
+  y: 160
+  config:
+    name: 'check: A sensor''s temperature comes out'
+    code:
+      $file: zigbee/zigbee-sensor-check.py
+  wires:
+  - - zigbee-sensor-light
+    - zigbee-report
+- id: zigbee-sensor-light
+  type: ui-light
+  x: 1150
+  y: 160
+  config:
+    name: A sensor's temperature comes out
+    group: Tests
+    label: Zigbee · A sensor's temperature comes out
+    property: ok
+  wires: []
+- config:
+    name: send
+    once: true
+    payload: '{"action": "single", "battery": 80}'
+  id: zigbee-button-in
+  type: inject
+  wires:
+  - - zigbee-button-start
+  x: 0
+  y: 320
+- config:
+    code:
+      $file: zigbee/fake-z2m.py
+    name: fake Zigbee2MQTT
+  id: zigbee-button-start
+  type: function
+  wires:
+  - - zigbee-button-press
+  x: 150
+  y: 320
+- config:
+    address: 127.0.0.1:39261
+    name: fake broker
+  id: zigbee-button-broker
+  type: mqtt-broker
+  wires: []
+  x: 380
+  y: 240
+- config:
+    name: 'Zigbee2MQTT: a press'
+    topic: zigbee2mqtt/button
+  id: zigbee-button-press
+  type: mqtt-out
+  uses:
+    broker: zigbee-button-broker
+  wires: []
+  x: 380
+  y: 400
+- config:
+    device: button
+    prop: action
+  id: zigbee-button-node
+  type: z2m-device
+  uses:
+    broker: zigbee-button-broker
+  wires:
+  - - zigbee-button-check
+  x: 380
+  y: 290
+- id: zigbee-button-check
+  type: function
+  x: 920
+  y: 320
+  config:
+    name: 'check: A button''s press comes out once'
+    code:
+      $file: zigbee/zigbee-button-check.py
+  wires:
+  - - zigbee-button-light
+    - zigbee-report
+- id: zigbee-button-light
+  type: ui-light
+  x: 1150
+  y: 320
+  config:
+    name: A button's press comes out once
+    group: Tests
+    label: Zigbee · A button's press comes out once
+    property: ok
+  wires: []
+- config:
+    name: send
+    once: true
+    payload: 'null'
+  id: zigbee-devices-in
+  type: inject
+  wires:
+  - - zigbee-devices-start
+  x: 0
+  y: 480
+- config:
+    code:
+      $file: zigbee/fake-z2m.py
+    name: fake Zigbee2MQTT
+  id: zigbee-devices-start
+  type: function
+  wires:
+  - []
+  x: 150
+  y: 480
+- config:
+    address: 127.0.0.1:39261
+    name: fake broker
+  id: zigbee-devices-broker
+  type: mqtt-broker
+  wires: []
+  x: 380
+  y: 400
+- config: {}
+  id: zigbee-devices-node
+  type: z2m-devices
+  uses:
+    broker: zigbee-devices-broker
+  wires:
+  - - zigbee-devices-check
+  x: 380
+  y: 480
+- id: zigbee-devices-check
+  type: function
+  x: 920
+  y: 480
+  config:
+    name: 'check: The bridge lists its devices'
+    code:
+      $file: zigbee/zigbee-devices-check.py
+  wires:
+  - - zigbee-devices-light
+    - zigbee-report
+- id: zigbee-devices-light
+  type: ui-light
+  x: 1150
+  y: 480
+  config:
+    name: The bridge lists its devices
+    group: Tests
+    label: Zigbee · The bridge lists its devices
+    property: ok
+  wires: []
+- config:
+    name: send
+    once: true
+    payload: '"dim"'
+  id: zigbee-bad-order-in
+  type: inject
+  wires:
+  - - zigbee-bad-order-start
+  x: 0
+  y: 640
+- config:
+    code:
+      $file: zigbee/fake-z2m.py
+    name: fake Zigbee2MQTT
+  id: zigbee-bad-order-start
+  type: function
+  wires:
+  - - zigbee-bad-order-node
+  x: 150
+  y: 640
+- config:
+    address: 127.0.0.1:39261
+    name: fake broker
+  id: zigbee-bad-order-broker
+  type: mqtt-broker
+  wires: []
+  x: 380
+  y: 560
+- config: {}
+  id: zigbee-bad-order-node
+  type: z2m-device
+  uses:
+    broker: zigbee-bad-order-broker
+  wires:
+  - - zigbee-bad-order-check
+  x: 380
+  y: 640
+- config:
+    nodes:
+    - zigbee-bad-order-node
+    scope: selected nodes
+  id: zigbee-bad-order-catch
+  type: catch
+  wires:
+  - - zigbee-bad-order-check
+  x: 600
+  y: 700
+- id: zigbee-bad-order-check
+  type: function
+  x: 920
+  y: 640
+  config:
+    name: 'check: A bad order is an error'
+    code:
+      $file: zigbee/zigbee-bad-order-check.py
+  wires:
+  - - zigbee-bad-order-light
+    - zigbee-report
+- id: zigbee-bad-order-light
+  type: ui-light
+  x: 1150
+  y: 640
+  config:
+    name: A bad order is an error
+    group: Tests
+    label: Zigbee · A bad order is an error
+    property: ok
+  wires: []
+- config:
+    name: send
+    once: true
+    payload: '"on"'
+  id: zigbee-no-broker-in
+  type: inject
+  wires:
+  - - zigbee-no-broker-node
+  x: 0
+  y: 800
+- config: {}
+  id: zigbee-no-broker-node
+  type: z2m-device
+  wires:
+  - - zigbee-no-broker-check
+  x: 380
+  y: 800
+- config:
+    nodes:
+    - zigbee-no-broker-node
+    scope: selected nodes
+  id: zigbee-no-broker-catch
+  type: catch
+  wires:
+  - - zigbee-no-broker-check
+  x: 600
+  y: 860
+- id: zigbee-no-broker-check
+  type: function
+  x: 920
+  y: 800
+  config:
+    name: 'check: No broker is an error'
+    code:
+      $file: zigbee/zigbee-no-broker-check.py
+  wires:
+  - - zigbee-no-broker-light
+    - zigbee-report
+- id: zigbee-no-broker-light
+  type: ui-light
+  x: 1150
+  y: 800
+  config:
+    name: No broker is an error
+    group: Tests
+    label: Zigbee · No broker is an error
+    property: ok
+  wires: []

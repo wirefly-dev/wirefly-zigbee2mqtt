@@ -1,0 +1,19 @@
+# What Wirefly reads to install this pack: see "Make a pack" in Wirefly's documentation.
+[pack]
+name = "zigbee2mqtt"
+title = "Zigbee2MQTT"
+version = "0.1.0"
+description = "Zigbee lamps, plugs, sensors and buttons through Zigbee2MQTT, over Wirefly's MQTT broker"
+license = "MIT"
+authors = ["X99"]
+homepage = "https://github.com/wirefly-dev/wirefly-zigbee2mqtt"
+wirefly = ">=0.17"
+
+[nodes]
+files = ["z2m_nodes.py"]
+
+[examples]
+flows = ["examples/zigbee2mqtt.yaml"]
+
+[tests]
+flows = "examples/tests"

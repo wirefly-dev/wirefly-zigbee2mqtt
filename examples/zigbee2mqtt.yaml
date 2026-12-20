@@ -1,0 +1,82 @@
+id: zigbee2mqtt-example
+label: Zigbee2MQTT
+nodes:
+- id: about
+  type: comment
+  x: 0
+  y: -110
+  config:
+    name: A button toggles a lamp; the devices are listed
+    text: |-
+      Set the address of Zigbee2MQTT's MQTT broker in the broker node, and the friendly names of your
+      devices (Zigbee2MQTT devices lists them in the debug sidebar).
+  wires: []
+- id: broker
+  type: mqtt-broker
+  x: 0
+  y: -40
+  config:
+    name: Zigbee2MQTT's broker
+    address: localhost:1883
+  wires: []
+- id: button
+  type: z2m-device
+  x: 0
+  y: 40
+  config:
+    name: hall button
+    device: button
+    prop: action
+  wires: [[toggle]]
+  uses: {broker: broker}
+- id: toggle
+  type: change
+  x: 230
+  y: 40
+  config:
+    name: toggle
+    action: set
+    property: msg.payload
+    to: toggle
+  wires: [[lamp]]
+- id: lamp
+  type: z2m-device
+  x: 440
+  y: 40
+  config:
+    name: living room lamp
+    device: lamp
+  wires: [[]]
+  uses: {broker: broker}
+- id: sensor
+  type: z2m-device
+  x: 0
+  y: 130
+  config:
+    name: bedroom temperature
+    device: sensor
+    prop: temperature
+  wires: [[temp]]
+  uses: {broker: broker}
+- id: temp
+  type: debug
+  x: 240
+  y: 130
+  config:
+    name: temperature
+  wires: []
+- id: devices
+  type: z2m-devices
+  x: 0
+  y: 210
+  config:
+    name: my devices
+  wires: [[list]]
+  uses: {broker: broker}
+- id: list
+  type: debug
+  x: 240
+  y: 210
+  config:
+    name: devices
+  wires: []
