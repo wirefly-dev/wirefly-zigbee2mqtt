@@ -58,7 +58,7 @@ async def test_device_state_comes_out_and_orders_go_in(broker) -> None:
 
 
 async def test_property_and_changes_only(broker) -> None:
-    box, b = broker
+    _, b = broker
     h = await wired(Z2mDevice, b, device="plug", prop="power")
     await until(lambda: h.sent)
     await h.input({"payload": "toggle"})  # power unchanged: nothing new

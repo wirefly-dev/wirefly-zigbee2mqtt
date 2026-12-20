@@ -20,6 +20,15 @@ def _name(v: str, what: str) -> str:
     return v
 
 
+def _properties(items: Any, out: list[str]) -> None:
+    """The properties of Zigbee2MQTT's `exposes`, nested features included, in order and once each."""
+    for e in items if isinstance(items, list) else []:
+        if isinstance(e, dict):
+            if e.get("property") and e["property"] not in out:
+                out.append(e["property"])
+            _properties(e.get("features"), out)
+
+
 class _Z2M(Node):
     """Shared: the broker connection of the node wired to the broker port (as MQTT in and out use it)."""
 
@@ -230,15 +239,7 @@ class Z2mDevices(_Z2M):
                 continue
             definition = d.get("definition") or {}
             props: list[str] = []
-
-            def walk(items: Any) -> None:
-                for e in items if isinstance(items, list) else []:
-                    if isinstance(e, dict):
-                        if e.get("property") and e["property"] not in props:
-                            props.append(e["property"])
-                        walk(e.get("features"))
-
-            walk(definition.get("exposes"))
+            _properties(definition.get("exposes"), props)
             out.append({
                 "name": d.get("friendly_name"),
                 "model": definition.get("model"),
