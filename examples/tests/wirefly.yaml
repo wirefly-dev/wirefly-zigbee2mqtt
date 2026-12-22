@@ -1,4 +1,4 @@
 name: zigbee2mqtt-tests
 flows:
-- summary
+- zigbee2mqtt-summary
 - zigbee

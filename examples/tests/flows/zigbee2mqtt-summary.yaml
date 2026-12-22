@@ -1,7 +1,7 @@
-id: summary
+id: zigbee2mqtt-summary
 label: Summary
 nodes:
-- id: summary-in
+- id: zigbee2mqtt-summary-in
   type: link-in
   x: 0
   y: 0
@@ -9,19 +9,19 @@ nodes:
     name: results
     channel: zigbee2mqtt-tests-results
   wires:
-  - - summary-count
-- id: summary-count
+  - - zigbee2mqtt-summary-count
+- id: zigbee2mqtt-summary-count
   type: function
   x: 230
   y: 0
   config:
     name: count the results
     code:
-      $file: summary/summary-count.py
+      $file: zigbee2mqtt-summary/zigbee2mqtt-summary-count.py
   wires:
-  - - summary-light
-    - summary-text
-- id: summary-light
+  - - zigbee2mqtt-summary-light
+    - zigbee2mqtt-summary-text
+- id: zigbee2mqtt-summary-light
   type: ui-light
   x: 460
   y: 0
@@ -31,7 +31,7 @@ nodes:
     label: All tests
     property: ok
   wires: []
-- id: summary-text
+- id: zigbee2mqtt-summary-text
   type: ui-text
   x: 460
   y: 90
